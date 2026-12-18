@@ -5,7 +5,16 @@
 
 import pygame
 import os
+import sys
 from typing import Optional, Tuple
+
+# 标准输出改为 UTF-8 容错，避免 ✓/⚠️ 等符号在 GBK 控制台打印时崩溃
+for _s in (sys.stdout, sys.stderr):
+    if _s is not None and hasattr(_s, "reconfigure"):
+        try:
+            _s.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
 
 # ====================== Emoji 支持 ======================
 class EmojiFont:
